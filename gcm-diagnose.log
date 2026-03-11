@@ -1,0 +1,225 @@
+﻿Diagnose log at 2026-02-10T07:26:21Z
+
+AppPath: C:\Program Files\Git\mingw64\bin\git-credential-manager.exe
+InstallDir: C:\Program Files\Git\mingw64\bin\
+Version: 2.3.2
+
+------------
+Diagnostic: Environment
+Skipped: False
+Success: True
+Exception: None
+Log:
+OSType: Windows
+OSVersion: 10.0 (build 26200)
+Reading environment variables... OK
+ Variables:
+MSYSTEM_CHOST=x86_64-w64-mingw32
+_=C:/Program Files/Git/mingw64/bin/git
+ORIGINAL_TMP=C:/WINDOWS/TEMP
+PUBLIC=C:\Users\Public
+ALLUSERSPROFILE=C:\ProgramData
+LOGONSERVER=\\LAPTOP-NJ53RJCP
+INFOPATH=C:\Program Files\Git\mingw64\local\info;C:\Program Files\Git\mingw64\share\info;C:\Program Files\Git\usr\local\info;C:\Program Files\Git\usr\share\info;C:\Program Files\Git\usr\info;C:\Program Files\Git\share\info
+LOCALAPPDATA=C:\Users\navee\AppData\Local
+ProgramData=C:\ProgramData
+OnlineServices=Online Services
+EFC_18640_2775293581=1
+MAVEN_HOME=C:\apache-maven-3.9.11-bin\apache-maven-3.9.11
+PKG_CONFIG_PATH=C:\Program Files\Git\mingw64\lib\pkgconfig;C:\Program Files\Git\mingw64\share\pkgconfig
+TMPDIR=C:\WINDOWS\TEMP
+ORIGINAL_PATH=C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\bin;C:\Users\navee\bin;C:\Program Files\Microsoft\jdk-17.0.17.10-hotspot\bin;C:\Program Files\nodejs;C:\WINDOWS;C:\WINDOWS\system32;C:\Users\NAVEEN KUMAR\AppData\Local\Android\Sdk;C:\Users\NAVEEN KUMAR\AppData\Local\Android\Sdk\cmdline-tools\bin;%SYSYTEMROOT%\System32\OpenSSH;%System%\System32\Webem;C:\WINDOWS\System32\WindowsPowerShell\v1.0;C:\Users\NAVEEN KUMAR\AppData\Local\Android\Sdk\platform-tools;C:\Program Files\Microsoft\jdk-17.0.17.10-hotspot\bin;C:\Users\navee\AppData\Local\Android\Sdk;C:\Program Files\nodejs;C:\Users\NAVEEN KUMAR\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\navee\AppData\Local\Android\Sdk\cmdline-tools\latest\bin;C:\Users\navee\AppData\Local\Android\Sdk\tools\bin;C:\Users\navee\AppData\Local\Android\Sdk\platform-tools;C:\ProgramData\chocolatey\bin;C:\Program Files\nodejs;C:\Program Files\Git\usr\bin;C:\Program Files\MySQL\MySQL Server 8.0\bin;C:\Program Files\MySQL\MySQL Shell 8.0\bin;C:\Program Files\MySQL\MySQL Workbench 8.0;C:\Users\navee\AppData\Local\Programs\Microsoft VS Code\bin
+ZES_ENABLE_SYSMAN=1
+platformcode=KV
+CATALINA_HOME=C:\Program Files\apache-tomcat-9.0.58
+ACLOCAL_PATH=C:\Program Files\Git\mingw64\share\aclocal;C:\Program Files\Git\usr\share\aclocal
+ProgramW6432=C:\Program Files
+MINGW_PREFIX=C:/Program Files/Git/mingw64
+SYSTEMROOT=C:\WINDOWS
+MANPATH=C:\Program Files\Git\mingw64\local\man;C:\Program Files\Git\mingw64\share\man;C:\Program Files\Git\usr\local\man;C:\Program Files\Git\usr\share\man;C:\Program Files\Git\usr\man;C:\Program Files\Git\share\man
+CONFIG_SITE=C:/Program Files/Git/etc/config.site
+VSCODE_GIT_ASKPASS_MAIN=c:\Users\navee\AppData\Roaming\Code\User\globalStorage\vscode.git\askpass\2d0aa4fb4040936c\askpass-main.js
+SHELL=C:\Program Files\Git\usr\bin\bash.exe
+CLASS_PATH=C:\Program Files\apache-tomcat-9.0.58\lib
+MSYSTEM=MINGW64
+OS=Windows_NT
+PROCESSOR_ARCHITECTURE=x86
+MINGW_PACKAGE_PREFIX=mingw-w64-x86_64
+SHLVL=1
+PATHEXT=.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+EFC_18640_3789132940=1
+MSYSTEM_CARCH=x86_64
+JAVA_HOME=C:\Program Files\Microsoft\jdk-17.0.17.10-hotspot\
+ORIGINAL_TEMP=C:/WINDOWS/TEMP
+CommonProgramW6432=C:\Program Files\Common Files
+ProgramFiles(x86)=C:\Program Files (x86)
+VSCODE_GIT_ASKPASS_EXTRA_ARGS=
+COMSPEC=C:\WINDOWS\system32\cmd.exe
+USERNAME=navee
+VSCODE_PYTHON_AUTOACTIVATE_GUARD=1
+ANDROID_HOME=C:\Users\navee\AppData\Local\Android\Sdk
+GIT_ASKPASS=c:\Users\navee\AppData\Roaming\Code\User\globalStorage\vscode.git\askpass\2d0aa4fb4040936c\askpass.sh
+MSYS=disable_pcon
+MINGW_CHOST=x86_64-w64-mingw32
+TERM=xterm-256color
+LANG=en_US.UTF-8
+EFC_18640_1592913036=1
+PATH=C:/Program Files/Git/mingw64/libexec/git-core;C:\Users\navee\bin;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\local\bin;C:\Program Files\Git\usr\bin;C:\Program Files\Git\usr\bin;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\bin;C:\Users\navee\bin;C:\Program Files\Microsoft\jdk-17.0.17.10-hotspot\bin;C:\Program Files\nodejs;C:\WINDOWS;C:\WINDOWS\system32;C:\Users\NAVEEN KUMAR\AppData\Local\Android\Sdk;C:\Users\NAVEEN KUMAR\AppData\Local\Android\Sdk\cmdline-tools\bin;%SYSYTEMROOT%\System32\OpenSSH;%System%\System32\Webem;C:\WINDOWS\System32\WindowsPowerShell\v1.0;C:\Users\NAVEEN KUMAR\AppData\Local\Android\Sdk\platform-tools;C:\Program Files\Microsoft\jdk-17.0.17.10-hotspot\bin;C:\Users\navee\AppData\Local\Android\Sdk;C:\Program Files\nodejs;C:\Users\NAVEEN KUMAR\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\navee\AppData\Local\Android\Sdk\cmdline-tools\latest\bin;C:\Users\navee\AppData\Local\Android\Sdk\tools\bin;C:\Users\navee\AppData\Local\Android\Sdk\platform-tools;C:\ProgramData\chocolatey\bin;C:\Program Files\nodejs;C:\Program Files\Git\usr\bin;C:\Program Files\MySQL\MySQL Server 8.0\bin;C:\Program Files\MySQL\MySQL Shell 8.0\bin;C:\Program Files\MySQL\MySQL Workbench 8.0;C:\Users\navee\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\Git\usr\bin\vendor_perl;C:\Program Files\Git\usr\bin\core_perl
+OneDrive=C:\Users\navee\OneDrive
+PSModulePath=C:\Program Files\WindowsPowerShell\Modules;C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules
+PROCESSOR_REVISION=8c01
+GIT_EXEC_PATH=C:/Program Files/Git/mingw64/libexec/git-core
+ChocolateyInstall=C:\ProgramData\chocolatey
+APPDATA=C:\Users\navee\AppData\Roaming
+FPS_BROWSER_APP_PROFILE_STRING=Internet Explorer
+COMPUTERNAME=LAPTOP-NJ53RJCP
+EFC_18640_2283032206=1
+FPS_BROWSER_USER_PROFILE_STRING=Default
+DriverData=C:\Windows\System32\Drivers\DriverData
+WINDIR=C:\WINDOWS
+PLINK_PROTOCOL=ssh
+PROCESSOR_LEVEL=6
+EXEPATH=C:\Program Files\Git\bin
+HOMEDRIVE=C:
+PKG_CONFIG_SYSTEM_INCLUDE_PATH=C:/Program Files/Git/mingw64/include
+PKG_CONFIG_SYSTEM_LIBRARY_PATH=C:/Program Files/Git/mingw64/lib
+PROGRAMFILES=C:\Program Files (x86)
+SSH_ASKPASS=C:/Program Files/Git/mingw64/bin/git-askpass.exe
+USERPROFILE=C:\Users\navee
+GIT_TRACE2_PARENT_SID=d7072290-6c5d-4c34-af31-75398ff8090b
+RegionCode=APJ
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 140 Stepping 1, GenuineIntel
+CommonProgramFiles(x86)=C:\Program Files (x86)\Common Files
+SESSIONNAME=Console
+TMP=C:\WINDOWS\TEMP
+TERM_PROGRAM_VERSION=1.109.0
+HOSTNAME=LAPTOP-NJ53RJCP
+DISPLAY=needs-to-be-defined
+TERM_PROGRAM=vscode
+EFC_18640_1262719628=1
+USERDOMAIN=LAPTOP-NJ53RJCP
+NUMBER_OF_PROCESSORS=4
+PS1=\[]633;A\]\[\033]0;$TITLEPREFIX:$PWD\007\]\n\[\033[32m\]\u@\h \[\033[35m\]$MSYSTEM \[\033[33m\]\w\[\033[36m\]`__git_ps1`\[\033[0m\]\n$ \[]633;B\]
+CHROME_CRASHPAD_PIPE_NAME=\\.\pipe\crashpad_20312_IBMJTEUGVCYNHFCT
+SYSTEMDRIVE=C:
+PWD=C:/Users/navee/ConstructionOne
+USERDOMAIN_ROAMINGPROFILE=LAPTOP-NJ53RJCP
+COMMONPROGRAMFILES=C:\Program Files (x86)\Common Files
+VSCODE_GIT_IPC_HANDLE=\\.\pipe\vscode-git-15524e5a27-sock
+HOMEPATH=\Users\navee
+COLORTERM=truecolor
+HOME=C:\Users\navee
+MSYSTEM_PREFIX=C:/Program Files/Git/mingw64
+PROCESSOR_ARCHITEW6432=AMD64
+TEMP=C:\WINDOWS\TEMP
+VSCODE_GIT_ASKPASS_NODE=C:\Users\navee\AppData\Local\Programs\Microsoft VS Code\Code.exe
+
+
+------------
+Diagnostic: File system
+Skipped: False
+Success: True
+Exception: None
+Log:
+Temporary directory is 'C:\WINDOWS\TEMP\'...
+Checking basic file I/O...
+Writing to temporary file 'C:\WINDOWS\TEMP\0ac54b1faf66525543639a1a'... OK
+Reading from temporary file 'C:\WINDOWS\TEMP\0ac54b1faf66525543639a1a'... OK
+Deleting temporary file 'C:\WINDOWS\TEMP\0ac54b1faf66525543639a1a'... OK
+Testing IFileSystem instance...
+UserHomePath: C:\Users\navee
+UserDataDirectoryPath: C:\Users\navee\.gcm
+GetCurrentDirectory(): C:\Users\navee\ConstructionOne
+
+------------
+Diagnostic: Networking
+Skipped: False
+Success: True
+Exception: None
+Log:
+Checking networking and HTTP stack...
+Creating HTTP client... OK
+IsNetworkAvailable: True
+Sending HEAD request to http://example.com...Sending HEAD request to https://example.com... OK
+ OK
+Acquiring free TCP port... OK
+Testing local HTTP loopback connections...
+Creating new HTTP listener for http://localhost:54931/... OK
+Waiting for loopback connection... OK
+Writing response... OK
+Waiting for response data... OK
+Loopback connection data OK
+
+------------
+Diagnostic: Git
+Skipped: False
+Success: True
+Exception: None
+Log:
+Getting Git version... OK
+Git version is '2.42.0.windows.2'
+Locating current repository... OK
+Git repository at 'C:/Users/navee/ConstructionOne/.git'
+Listing all Git configuration... OK
+Git configuration:
+file:C:/Program Files/Git/etc/gitconfig	diff.astextplain.textconv=astextplain
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.process=git-lfs filter-process
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.required=true
+file:C:/Program Files/Git/etc/gitconfig	http.sslbackend=openssl
+file:C:/Program Files/Git/etc/gitconfig	http.sslcainfo=C:/Program Files/Git/mingw64/etc/ssl/certs/ca-bundle.crt
+file:C:/Program Files/Git/etc/gitconfig	core.autocrlf=true
+file:C:/Program Files/Git/etc/gitconfig	core.fscache=true
+file:C:/Program Files/Git/etc/gitconfig	core.symlinks=false
+file:C:/Program Files/Git/etc/gitconfig	pull.rebase=false
+file:C:/Program Files/Git/etc/gitconfig	credential.helper=manager
+file:C:/Program Files/Git/etc/gitconfig	credential.https://dev.azure.com.usehttppath=true
+file:C:/Program Files/Git/etc/gitconfig	init.defaultbranch=master
+file:C:/Users/navee/.gitconfig	user.name=Naveen Kumar
+file:C:/Users/navee/.gitconfig	user.email=naveen@satyakabir.co.in
+file:.git/config	core.repositoryformatversion=0
+file:.git/config	core.filemode=false
+file:.git/config	core.bare=false
+file:.git/config	core.logallrefupdates=true
+file:.git/config	core.symlinks=false
+file:.git/config	core.ignorecase=true
+file:.git/config	remote.origin.url=https://github.com/naveenkumar876/construction-one.git
+file:.git/config	remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+
+
+------------
+Diagnostic: Credential storage
+Skipped: False
+Success: True
+Exception: None
+Log:
+ICredentialStore instance is of type: CredentialStore
+Writing test credential... OK
+Reading test credential... OK
+Deleting test credential... OK
+
+------------
+Diagnostic: Microsoft authentication (AAD/MSA)
+Skipped: False
+Success: True
+Exception: None
+Log:
+Broker is not enabled.
+Flow type is: Auto
+Gathering MSAL token cache data... OK
+CacheDirectory: C:\Users\navee\AppData\Local\.IdentityService
+CacheFileName: msal.cache
+CacheFilePath: C:\Users\navee\AppData\Local\.IdentityService\msal.cache
+Creating cache helper... OK
+Verifying MSAL token cache persistence... OK
+
+------------
+Diagnostic: GitHub API
+Skipped: False
+Success: True
+Exception: None
+Log:
+Using 'https://github.com/' as API target.
+Querying '/meta' endpoint... OK
+

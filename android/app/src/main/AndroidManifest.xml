@@ -1,0 +1,58 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- <uses-permission android:name="android.permission.POST_NOTIFICATIONS" /> -->
+
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+  <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+
+  <application
+    android:name=".MainApplication"
+    android:label="${APP_NAME}"
+    android:icon="@mipmap/ic_launcher"
+    android:roundIcon="@mipmap/ic_launcher_round"
+    android:allowBackup="false"
+    android:theme="@style/AppTheme"
+    android:usesCleartextTraffic="${usesCleartextTraffic}"
+    android:supportsRtl="true">
+
+    <!-- <service
+      android:name="com.asterinet.react.bgactions.RNBackgroundActionsTask"
+      android:exported="false"
+      android:foregroundServiceType="dataSync|location" /> -->
+    <meta-data
+        android:name="com.google.android.gms.version"
+        android:value="@integer/google_play_services_version" />
+    <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyCtM1jo8qzhEn2XZ8SVCoboULcondCjZio" />
+
+
+    <activity
+      android:name=".MainActivity"
+      android:label="${APP_NAME}"
+      android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+      android:launchMode="singleTask"
+      android:windowSoftInputMode="adjustResize"
+      android:exported="true"
+     android:theme="@style/AppTheme">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+
+      <!-- <intent-filter android:label="filter_react_native" android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            
+            <data android:scheme="rebuPartner" />
+            <data android:scheme="rebuPartner" android:host="open" />
+
+            <data android:scheme="https" android:host="rebuPartner.com" android:pathPrefix="/open" />
+        </intent-filter> -->
+
+    </activity>
+  </application>
+</manifest>
