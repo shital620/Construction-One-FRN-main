@@ -21,7 +21,8 @@ const GOOGLE_API_KEY = 'AIzaSyCtM1jo8qzhEn2XZ8SVCoboULcondCjZio';
 
 const AddAddress = () => {
     const navigation = useNavigation();
-    const { colors } = useTheme();
+    const theme = useTheme();
+    const { colors = {} } = theme || {};
 
     /* ---------------- STATE ---------------- */
 

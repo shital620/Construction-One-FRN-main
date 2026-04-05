@@ -9,10 +9,13 @@ import {
 } from "react-native";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { useTheme } from "../../shared/context/ThemeContext";
-import { FONTS, fs, s, vs } from "../../shared/constant";
-import { dummyImage } from "../../shared/constant/images";
+import { Fonts, FONTS, fs, s, vs } from "../../shared/constant";
+import { dummyImage ,Icon} from "../../shared/constant/images";
 import CustomHeader from "../../shared/components/layout/CustomHeader";
 import { useNavigation } from "@react-navigation/native";
+import MainView from '../../shared/components/layout/MainView'
+
+
 
 const BookingDetails = () => {
   const theme = useTheme();
@@ -21,6 +24,7 @@ const BookingDetails = () => {
   const navigation = useNavigation();
 
   return (
+    <MainView topSafe bottomSafe>
    
       <ScrollView showsVerticalScrollIndicator={false}>
 
@@ -39,7 +43,7 @@ const BookingDetails = () => {
           <View style={{ flex: 1 }}>
             <Text style={styles.vendorName}>Mark Anderson</Text>
             <Text style={styles.vendorSub}>
-              📍 97029 Preston Rd, Inglewood
+                     <Ionicons name="location" size={16} color={colors.primary} />97029 Preston Rd, Inglewood
             </Text>
             <Text style={styles.vendorSub}>
               🛠 Residential Renovation & Repair
@@ -67,8 +71,8 @@ const BookingDetails = () => {
             resizeMode="cover"
           />
           <Text style={styles.mapText}>
-             <Ionicons name="location" size={14} color={colors.primary} />
-            Delivered to: 125 Chambers St, Inglewood Landmark: Near Park Avenue Apartments
+                     <Ionicons name="location" size={16} color={colors.primary} />
+            <Text style={{fontFamily:Fonts.InterBold,fontSize:12}}>Delivered to:</Text> 125 Chambers St, Inglewood Landmark: Near Park Avenue Apartments
           </Text>
         </View>
 
@@ -111,6 +115,7 @@ const BookingDetails = () => {
 
       </View>
       </ScrollView>
+      </MainView>
     
   );
 };
@@ -120,16 +125,17 @@ export default BookingDetails;
 /* ================= Info Row Component ================= */
 
 const InfoRow = ({ label, value, bold }) => {
-  const { colors } = useTheme();
+  const theme = useTheme();
+  const { colors = {} } = theme || {};
   return (
     <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 8 }}>
-      <Text style={{ color: colors.textSecondary ,fontFamily:FONTS.InterSemiBold}}>
+      <Text style={{ color: colors.textSecondary || '#666' ,fontFamily:FONTS.InterSemiBold}}>
         {label}
       </Text>
       <Text
         style={{
           fontFamily: bold ? FONTS.InterSemiBold : FONTS.InterRegular,
-          color: colors.textPrimary,
+          color: colors.textPrimary || '#000',
         }}
       >
         {value}
@@ -142,12 +148,12 @@ const InfoRow = ({ label, value, bold }) => {
 
 const getStyles = (colors = {}) => {
   const safeColors = {
-    background: colors.background || '#fff',
-    backgroundLight: colors.backgroundLight || colors.surfaceLight || '#f5f5f5',
-    textPrimary: colors.textPrimary || '#000',
-    textSecondary: colors.textSecondary || '#666',
-    primary: colors.primary || '#FF6A00',
-    border: colors.border || '#ddd',
+    background: colors.background ,
+    backgroundLight: colors.backgroundLight || colors.surfaceLight ,
+    textPrimary: colors.textPrimary ,
+    textSecondary: colors.textSecondary ,
+    primary: colors.primary,
+    border: colors.border ,
   }
   
   return StyleSheet.create({
@@ -168,7 +174,7 @@ const getStyles = (colors = {}) => {
 
     vendorCard: {
       flexDirection: "row",
-      backgroundColor: safeColors.backgroundLight,
+      backgroundColor: safeColors.background,
       padding: 12,
       borderRadius: 10,
       alignItems: "center",
@@ -208,7 +214,7 @@ const getStyles = (colors = {}) => {
     },
 
     mapCard: {
-      backgroundColor: safeColors.backgroundLight,
+      backgroundColor: safeColors.background,
       borderRadius: 10,
       padding: 8,
     },
@@ -227,7 +233,7 @@ const getStyles = (colors = {}) => {
     },
 
     infoCard: {
-      backgroundColor: safeColors.backgroundLight,
+      backgroundColor: safeColors.background,
       padding: 12,
       borderRadius: 10,
     },
@@ -235,13 +241,20 @@ const getStyles = (colors = {}) => {
     ratingCard: {
       flexDirection: "row",
       justifyContent: "space-between",
-      marginTop: 8,
+      marginTop: 10,
+      borderWidth: 1,
+      borderColor: safeColors.border,
+      borderRadius: 8,
+      padding:10,
+      marginBottom:20
+
+
     },
 
     rateBtn: {
       flex: 1,
-      borderWidth: 1,
-      borderColor: safeColors.border,
+      // borderWidth: 1,
+      // borderColor: safeColors.border,
       padding: 10,
       borderRadius: 8,
       marginRight: 6,

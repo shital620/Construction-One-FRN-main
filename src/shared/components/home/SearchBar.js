@@ -10,7 +10,7 @@ import {
 
 import { useTheme } from '../../../shared/context/ThemeContext'
 import { Icon } from '../../constant/images'
-import { fs, s, vs } from '../../constant'
+import { fs, s, vs ,FONTS} from '../../constant'
 import { ListFilter, Camera } from 'lucide-react-native'
 
 const SearchBar = ({ showQrCode = true, onPressFilter, onPressMic, onPressCamera, onPressSearch, editable = true, value, onChangeText }) => {
@@ -140,7 +140,9 @@ const createStyles = (colors, isDark) => StyleSheet.create({
         flex: 1,
         marginLeft: s(8),
         fontSize: fs(14),
-        color: colors.textPrimary
+        color: colors.textPrimary,
+        fontFamily:FONTS.InterRegular
+
     },
 
     /* RIGHT ICON GROUP */

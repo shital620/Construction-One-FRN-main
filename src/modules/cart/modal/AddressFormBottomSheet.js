@@ -17,7 +17,8 @@ const ADDRESS_TYPES = [
 ];
 
 const AddressFormBottomSheet = forwardRef(({ address, onChangeLocationPress }, ref) => {
-    const { colors, isDark } = useTheme();
+    const theme = useTheme();
+    const { colors = {}, isDark } = theme || {};
     const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
 
     const snapPoints = useMemo(() => ['70%'], []);

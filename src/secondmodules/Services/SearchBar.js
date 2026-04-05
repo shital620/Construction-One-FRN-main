@@ -16,7 +16,8 @@ const SearchBar = ({
   onMicPress,
   onClear,
 }) => {
-  const { colors } = useTheme()
+  const { colors } = useTheme();
+  colors.textSecondary = colors.textSecondary || '#666';
   const styles = useMemo(() => getStyles(colors), [colors])
 
   return (
@@ -32,7 +33,7 @@ const SearchBar = ({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={colors.textSecondary}
+        placeholderTextColor={colors.textSecondary || '#666'}
         style={styles.input}
       />
 

@@ -12,10 +12,11 @@ import Ionicons from '@react-native-vector-icons/ionicons'
 import { useTheme } from '../../shared/context/ThemeContext'
 import { Fonts, s, vs, fs } from '../../shared/constant'
 import { dummyImage } from '../../shared/constant/images'
+import MainView from '../../shared/components/layout/MainView'
+
 
 const AboutUs = () => {
-  const theme = useTheme()
-  const { colors = {} } = theme || {}
+ const { colors } = useTheme();
   const styles = useMemo(() => getStyles(colors), [colors])
 
   // Services offered data
@@ -29,6 +30,7 @@ const AboutUs = () => {
   ]
 
   return (
+ 
     <ScrollView 
       style={styles.container}
       showsVerticalScrollIndicator={false}
@@ -77,6 +79,7 @@ const AboutUs = () => {
       {/* Bottom spacing for button */}
       <View style={{ height: vs(20) }} />
     </ScrollView>
+
   )
 }
 
@@ -179,6 +182,8 @@ const getStyles = (colors) =>
       borderRadius: s(16),
       borderLeftWidth: 4,
       borderLeftColor: colors.primary,
+      marginBottom: vs(60),
+
     },
 
     sectionTitle: {
@@ -193,6 +198,7 @@ const getStyles = (colors) =>
       color: colors.textSecondary,
       lineHeight: 20,
       marginBottom: vs(12),
+      fontFamily: Fonts.InterRegular,
     },
 
     serviceItem: {
@@ -213,13 +219,15 @@ const getStyles = (colors) =>
       fontSize: fs(13),
       color: colors.textPrimary,
       flex: 1,
+      fontFamily: Fonts.InterRegular,
+
     },
 
     philosophyText: {
       fontSize: fs(14),
       color: colors.textPrimary,
-      fontFamily: Fonts.InterMedium,
+      fontFamily: Fonts.InterRegular,
       lineHeight: 22,
-      fontStyle: 'italic',
+      // fontStyle: 'italic',
     },
   })

@@ -13,8 +13,7 @@ import { Fonts, s, vs, fs } from '../../../constant'
 import { dummyImage } from '../../../constant/images'
 
 const ConsultantsExperts = () => {
-  const theme = useTheme()
-  const { colors = {} } = theme || {}
+  const { colors } = useTheme();
   const styles = useMemo(() => getStyles(colors), [colors])
 
   const experts = [

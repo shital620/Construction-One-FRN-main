@@ -10,7 +10,7 @@ import { useTheme } from '../../shared/context/ThemeContext'
 import { Fonts, s, vs, fs } from '../../shared/constant'
 
 const Package = () => {
-  const { colors } = useTheme()
+ const { colors } = useTheme();
   const styles = useMemo(() => getStyles(colors), [colors])
 
   const [selectedPrice, setSelectedPrice] = useState('$90')
@@ -31,7 +31,7 @@ const Package = () => {
     <View style={styles.container}>
 
       {/* Title */}
-      <Text style={styles.heading}>Package</Text>
+      {/* <Text style={styles.heading}>Package</Text> */}
 
       {/* Price Tabs */}
       <View style={styles.priceRow}>

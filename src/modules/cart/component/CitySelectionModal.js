@@ -22,7 +22,8 @@ const POPULAR_CITIES = [
 ];
 
 const CitySelectionModal = ({ bottomSheetRef, onSelectCity }) => {
-    const { colors } = useTheme();
+    const theme = useTheme();
+    const { colors = {} } = theme || {};
     const snapPoints = useMemo(() => ['90%'], []);
     const styles = useMemo(() => createStyles(colors), [colors]);
 

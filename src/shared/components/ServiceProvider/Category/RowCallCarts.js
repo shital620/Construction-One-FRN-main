@@ -31,11 +31,11 @@ const RowCallCarts = ({
 
       {/* Info Section */}
       <View style={styles.infoContainer}>
-        <Text style={styles.name} numberOfLines={1}>
+        <Text style={styles.name} numberOfLines={2}>
           {name}
         </Text>
 
-        <Text style={styles.exp} numberOfLines={1}>
+        <Text style={styles.exp} numberOfLines={2}>
           {experience}
         </Text>
 

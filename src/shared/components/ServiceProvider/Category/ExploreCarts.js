@@ -112,8 +112,11 @@ const getStyles = (colors) =>
       borderRadius: s(14),
       padding: s(10),
       marginRight: s(12),
-      elevation: 3,
+      elevation: 0,
+      paddingHorizontal: s(2),
+      
     },
+    
 
     image: {
       width: '100%',
@@ -144,7 +147,7 @@ const getStyles = (colors) =>
     },
 
     buttonText: {
-      color: colors.white,
+      color: colors.card,
       fontSize: fs(11),
       fontFamily: Fonts.InterMedium,
     },

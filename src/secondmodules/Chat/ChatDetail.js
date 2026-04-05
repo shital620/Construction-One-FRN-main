@@ -30,7 +30,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { Icon } from '../../shared/constant/images'
 
 const ChatDetail = ({ navigation, route }) => {
-  const { colors } = useTheme()
+ const { colors } = useTheme();
   const styles = useMemo(() => getStyles(colors), [colors])
 
   const userName = route?.params?.userName || 'Aarav Sharma'
@@ -357,6 +357,8 @@ const ChatDetail = ({ navigation, route }) => {
           onPress={() => {
             bottomSheetRef.current?.close()
             locationSheetRef.current?.expand()
+            
+            
           }}
         >
           <View style={[styles.sheetIcon, ]}>
@@ -479,10 +481,7 @@ const ChatDetail = ({ navigation, route }) => {
             <View style={styles.inputBox}>
               {/* EMOJI BUTTON */}
               <TouchableOpacity
-                onPress={() => {
-                  Keyboard.dismiss()
-                  setShowEmoji(!showEmoji)
-                }}
+                
               >
                 <Ionicons
                   name={showEmoji ? "close" : "happy-outline"}
@@ -786,7 +785,7 @@ const getStyles = (colors) =>
       justifyContent: 'center',
       alignItems: 'center',
       marginLeft: s(10),
-      elevation: 3,
+      elevation: 1,
     },
 
     quickIconImg: {

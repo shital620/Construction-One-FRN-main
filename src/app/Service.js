@@ -119,10 +119,10 @@ const Service = () => {
                             component={SplashScreen}
                         />
 
-                        <Stack.Screen
+                        {/* <Stack.Screen
                             name="Auth"
                             component={AuthNavigator}
-                        />
+                        /> */}
 
                         <Stack.Screen
                             name="Main"

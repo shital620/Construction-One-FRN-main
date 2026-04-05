@@ -17,9 +17,12 @@ import { FONTS, fs } from "../../shared/constant";
 import { dummyImage } from "../../shared/constant/images";
 import CustomHeader from "../../shared/components/layout/CustomHeader";
 import { useNavigation } from "@react-navigation/native";
+import MainView from '../../shared/components/layout/MainView'
+
 
 const RateExperience = () => {
-  const { colors } = useTheme();
+  const theme = useTheme();
+  const { colors = {} } = theme || {};
   const styles = useMemo(() => getStyles(colors), [colors]);
 
   const [rating, setRating] = useState(4);
@@ -81,6 +84,7 @@ const RateExperience = () => {
   );
 
   return (
+    <MainView topSafe bottomSafe>
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <CustomHeader title="Rate your experience" showBack />
 
@@ -205,6 +209,7 @@ const RateExperience = () => {
 
       </ScrollView>
     </View>
+    </MainView>
   );
 };
 
@@ -255,6 +260,8 @@ const getStyles = (colors) =>
       fontSize: fs(10),
       color: colors.textSecondary,
       marginTop: 4,
+      fontFamily: FONTS.InterSemiBold,
+
     },
 
     ratingCard: {
@@ -275,6 +282,7 @@ const getStyles = (colors) =>
       fontSize: fs(10),
       color: colors.textSecondary,
       marginTop: 2,
+      fontFamily:FONTS.InterSemiBold
     },
 
     sectionTitle: {
@@ -291,6 +299,7 @@ const getStyles = (colors) =>
       height: 100,
       color: colors.textPrimary,
       marginBottom: 16,
+
     },
 
     categoryRow: {
@@ -303,7 +312,7 @@ const getStyles = (colors) =>
     categoryText: {
       fontSize: fs(12),
       color: colors.textPrimary,
-      fontFamily: FONTS.InterMedium,
+      fontFamily: FONTS.InterRegular,
     },
 
     addPhotosSection: {
@@ -351,7 +360,7 @@ const getStyles = (colors) =>
     addMoreText: {
       marginLeft: 6,
       color: colors.primary,
-      fontFamily: FONTS.InterMedium,
+      fontFamily: FONTS.InterSemiBold,
     },
 
     uploadBox: {

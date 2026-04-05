@@ -66,7 +66,8 @@ const TabIcon = ({ focused, icon, label, colors, styles }) => {
 const TabNavigator = () => {
     const Tab = createBottomTabNavigator()
     const insets = useSafeAreaInsets()
-    const { colors } = useTheme()
+    const theme = useTheme()
+    const { colors = {} } = theme || {}
     const styles = useMemo(() => getStyles(colors, insets), [colors, insets])
 
     return (

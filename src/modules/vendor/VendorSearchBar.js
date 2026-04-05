@@ -24,7 +24,8 @@ const VendorSearchBar = ({
     showMic = true,
 }) => {
     const navigation = useNavigation()
-    const { colors, isDark } = useTheme()
+    const theme = useTheme()
+    const { colors = {}, isDark } = theme || {}
 
     const styles = useMemo(() => getStyles(colors, isDark), [colors, isDark])
 

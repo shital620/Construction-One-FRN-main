@@ -19,7 +19,8 @@ const UnknownLocationModal = forwardRef(({
     onAddDetails,
     onChange,
 }, ref) => {
-    const { colors } = useTheme();
+    const theme = useTheme();
+    const { colors = {} } = theme || {};
 
     useEffect(() => {
         console.log(' Rendered and mounted');

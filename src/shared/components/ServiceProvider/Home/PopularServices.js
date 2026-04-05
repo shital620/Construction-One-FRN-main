@@ -15,8 +15,7 @@ import { useNavigation } from '@react-navigation/native'
 
 
 const PopularServices = () => {
-  const theme = useTheme()
-  const { colors = {} } = theme || {}
+ const { colors } = useTheme();
   const styles = useMemo(() => getStyles(colors), [colors])
   const navigation = useNavigation()
 
@@ -112,7 +111,7 @@ const getStyles = (colors) =>
     },
 
     serviceText: {
-      fontSize: fs(12),
+      fontSize: fs(11),
       fontFamily: Fonts.InterMedium,
       color: colors.textPrimary,
       textAlign: 'center',

@@ -77,6 +77,40 @@ export const Icon = {
 
     download: require('../../assets/icons/dowload.png'),
     pdfIcon: require('../../assets/icons/pdfIcon.png'),
+     // popular services
+
+    architecture:require('../../assets/icons/architecture.png'),
+    engineer:require('../../assets/icons/builder.png'),
+    builder:require('../../assets/icons/engineer.png'),
+    contractor:require('../../assets/icons/contractor.png'),
+    lab:require('../../assets/icons/lab.png'),
+    // icon services
+    Booking:require('../../assets/icons/Booking.png'),
+    Chat:require('../../assets/icons/Chat.png'),
+    HEART:require('../../assets/icons/HEART.png'),
+    SHARE:require('../../assets/icons/SHARE.png'),
+    CALL:require('../../assets/icons/CALL.png'),
+    CHAT:require('../../assets/icons/CHAT1.png'),
+    
+    card:require('../../assets/icons/card.png'),
+    locationIcon:require('../../assets/icons/locationIcon.png'),
+    time:require('../../assets/icons/time.png'),
+    icon1:require('../../assets/icons/icon1.png'),
+    icon2:require('../../assets/icons/icon2.png'),
+    costImg:require('../../assets/icons/costImg.png'),
+    Image:require('../../assets/icons/Image.png'),
+    location:require('../../assets/icons/location.png'),
+    uptick:require('../../assets/icons/uptick.png'),
+
+
+
+
+
+
+
+
+
+    
     
 }
 
@@ -121,7 +155,29 @@ export const dummyImage = {
 
     featuredStore: require('../../assets/dummyImage/featuredStore.png'),
 
-    cementDelivery: require('../../assets/dummyImage/cementdelivery.png')
+    cementDelivery: require('../../assets/dummyImage/cementdelivery.png'),
+
+    //Experts services 
+    person4: require('../../assets/dummyImage/person4.png'),
+    person3: require('../../assets/dummyImage/person3.png'),
+    person2: require('../../assets/dummyImage/person2.png'),
+    person5: require('../../assets/dummyImage/person5.png'),
+    person6: require('../../assets/dummyImage/person6.png'),
+    person7: require('../../assets/dummyImage/person7.png'),
+    person1: require('../../assets/dummyImage/person1.png'),
+    Description: require('../../assets/dummyImage/Description.png'),
+    map: require('../../assets/dummyImage/map1.png'),
+
+
+    
+
+    
+   
+
+
+
+
+   
 }
 
 

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState } from "react";
 import {
   View,
   Text,
@@ -8,347 +8,553 @@ import {
   ScrollView,
   Image,
   Alert,
-  FlatList,
-} from 'react-native'
+} from "react-native";
 
-import Ionicons from '@react-native-vector-icons/ionicons'
-import MainView from '../../shared/components/layout/MainView'
-import { useTheme } from '../../shared/context/ThemeContext'
-import { Fonts, s, vs, fs } from '../../shared/constant'
-import ImagePicker from 'react-native-image-crop-picker'
+import Ionicons from "@react-native-vector-icons/ionicons";
+import MainView from "../../shared/components/layout/MainView";
+import { useTheme } from "../../shared/context/ThemeContext";
+import { Fonts, s, vs, fs } from "../../shared/constant";
+import ImagePicker from "react-native-image-crop-picker";
 
-const ReviewsSection = ({ navigation }) => {
-  const { colors } = useTheme()
-  const styles = useMemo(() => getStyles(colors), [colors])
+const ReviewsSection = () => {
+  const { colors } = useTheme();
+  colors.border = colors.border || "#CBD5E1";
 
-  const [selectedRating, setSelectedRating] = useState(0)
-  const [reviewText, setReviewText] = useState('')
-  const [selectedFiles, setSelectedFiles] = useState([])
+  const styles = useMemo(() => getStyles(colors), [colors]);
 
-  const renderStars = () => {
-    const stars = []
-    for (let i = 1; i <= 5; i++) {
-      stars.push(
-        <TouchableOpacity
-          key={i}
-          onPress={() => setSelectedRating(i)}
-          activeOpacity={0.7}
-        >
-          <Ionicons
-            name={i <= selectedRating ? 'star' : 'star-outline'}
-            size={32}
-            color={i <= selectedRating ? '#F4B740' : colors.border || '#CBD5E1'}
-          />
-        </TouchableOpacity>
-      )
-    }
-    return <View style={styles.starsContainer}>{stars}</View>
-  }
+  const [selectedRating, setSelectedRating] = useState(0);
+  const [reviewText, setReviewText] = useState("");
+  const [selectedFiles, setSelectedFiles] = useState([]);
+  const [reviews, setReviews] = useState([]);
+  const [showReviews, setShowReviews] = useState(false);
+  const [activeTab, setActiveTab] = useState("All");
 
+  // ⭐ Submit Review
+  const submitReview = () => {
+    const newReview = {
+      id: Date.now(),
+      name: "Shreyansh Mishra",
+      date: "12 Feb 2025",
+      rating: selectedRating,
+      text: reviewText,
+      photos: selectedFiles,
+    };
+
+    setReviews([newReview, ...reviews]);
+    setSelectedRating(0);
+    setReviewText("");
+    setSelectedFiles([]);
+    setShowReviews(true);
+  };
+
+  // ⭐ Stars
+  const renderStars = (rating = selectedRating, size = 32, interactive = true) => {
+    return (
+      <View style={styles.starsContainer}>
+        {[1, 2, 3, 4, 5].map((i) => (
+          <TouchableOpacity 
+            key={i} 
+            onPress={() => interactive && setSelectedRating(i)}
+            disabled={!interactive}
+          >
+            <Ionicons
+              name={i <= rating ? "star" : "star-outline"}
+              size={size}
+              color={i <= rating ? "#F4B740" : colors.border}
+            />
+          </TouchableOpacity>
+        ))}
+      </View>
+    );
+  };
+
+  // ⭐ Pick Images
   const pickImages = async () => {
     try {
       const result = await ImagePicker.openPicker({
-        mediaType: 'photo',
+        mediaType: "photo",
         multiple: true,
-        maxFiles: 5,
-      })
+        maxFiles: 4, // Changed to 4 as per image
+      });
 
-      setSelectedFiles(result)
+      setSelectedFiles(result);
+    } catch (err) {}
+  };
 
-    } catch (err) {
-      if (err.code !== 'E_PICKER_CANCELLED') {
-        Alert.alert('Error', 'Failed to pick images')
-      }
-    }
-  }
-
+  // Remove image
   const removeImage = (index) => {
-    const updatedFiles = [...selectedFiles]
-    updatedFiles.splice(index, 1)
-    setSelectedFiles(updatedFiles)
-  }
+    const updatedFiles = [...selectedFiles];
+    updatedFiles.splice(index, 1);
+    setSelectedFiles(updatedFiles);
+  };
 
-  const renderSelectedImage = ({ item, index }) => (
-    <View style={styles.selectedImageContainer}>
-      <Image source={{ uri: item.path }} style={styles.selectedImage} />
-      <TouchableOpacity
-        style={styles.removeImageBtn}
-        onPress={() => removeImage(index)}
-      >
-        <Ionicons name="close-circle" size={22} color={colors.textPrimary} />
-      </TouchableOpacity>
-    </View>
-  )
+  // Filter reviews
+  const getFilteredReviews = () => {
+    switch(activeTab) {
+      case "Verified":
+        return reviews.filter(review => true);
+      case "With Photos":
+        return reviews.filter(review => review.photos && review.photos.length > 0);
+      case "Latest":
+        return [...reviews].sort((a, b) => b.id - a.id);
+      default:
+        return reviews;
+    }
+  };
+
+  // ⭐ Review Card
+  const renderReviewCard = (item) => {
+    return (
+      <View key={item.id} style={styles.reviewCard}>
+        <View style={styles.reviewHeader}>
+          <Image
+            source={{
+              uri: "https://randomuser.me/api/portraits/men/32.jpg",
+            }}
+            style={styles.profile}
+          />
+
+          <View style={{ flex: 1 }}>
+            <Text style={styles.name}>{item.name}</Text>
+
+            <View style={{ flexDirection: "row" }}>
+              {[1, 2, 3, 4, 5].map((i) => (
+                <Ionicons
+                  key={i}
+                  name={i <= item.rating ? "star" : "star-outline"}
+                  size={14}
+                  color="#F4B740"
+                />
+              ))}
+            </View>
+          </View>
+
+          <Text style={styles.date}>{item.date}</Text>
+        </View>
+
+        <Text style={styles.reviewText}>{item.text}</Text>
+
+        {item.photos?.length > 0 && (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.photoScroll}>
+            {item.photos.map((img, index) => (
+              <Image
+                key={index}
+                source={{ uri: img.path }}
+                style={styles.reviewImage}
+              />
+            ))}
+          </ScrollView>
+        )}
+
+        <View style={styles.verifiedBox}>
+  <Ionicons name="checkmark-circle" size={16} color="#FFFFFF" />
+  <Text style={styles.verifiedText}>Verified</Text>
+</View>
+      </View>
+    );
+  };
+
+  const filteredReviews = getFilteredReviews();
 
   return (
     <MainView>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        {/* Main Content */}
-        <View style={styles.container}>
-          {/* Share Experience Text */}
-          <Text style={styles.shareText}>
-            Share your experience with this architect
-          </Text>
+      <ScrollView showsVerticalScrollIndicator={false}>
 
-          {/* 7 Star Rating */}
-          {renderStars()}
+        {/* ⭐ REVIEW FORM */}
+        {!showReviews && (
+          <View style={styles.container}>
+            <Text style={styles.heading}>Reviews</Text>
 
-          {/* Selected Rating Display */}
-          {selectedRating > 0 && (
-            <Text style={styles.selectedRatingText}>
-              You rated: {selectedRating} out of 7 stars
+            <Text style={styles.shareText}>
+              Share your experience with this architect
             </Text>
-          )}
 
-          {/* Write Review Input */}
-          <View style={styles.writeReviewContainer}>
-            <TextInput
-              style={styles.writeReviewInput}
-              placeholder="Write your review"
-              placeholderTextColor={colors.textSecondary}
-              value={reviewText}
-              onChangeText={setReviewText}
-              multiline
-              numberOfLines={4}
-              textAlignVertical="top"
-            />
+            {renderStars()}
+
+            <View style={styles.writeReviewContainer}>
+              <TextInput
+                style={styles.writeReviewInput}
+                placeholder="Write your review"
+                placeholderTextColor={colors.textSecondary}
+                value={reviewText}
+                onChangeText={setReviewText}
+                multiline
+              />
+            </View>
+
+            <View style={styles.divider} />
+
+            {/* Add Photos Section */}
+            <View style={styles.addPhotosSection}>
+              <Text style={styles.addPhotosTitle}>Add Photos</Text>
+              
+              <TouchableOpacity style={styles.photoUploadBox} onPress={pickImages}>
+                <Ionicons name="cloud-upload-outline" size={24} color={colors.primary} />
+                <Text style={styles.photoUploadText}>Upload up to 4 photos</Text>
+              </TouchableOpacity>
+
+              {/* Selected Images Preview */}
+              {selectedFiles.length > 0 && (
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.selectedPhotos}>
+                  {selectedFiles.map((file, index) => (
+                    <View key={index} style={styles.selectedImageWrapper}>
+                      <Image source={{ uri: file.path }} style={styles.selectedImage} />
+                      <TouchableOpacity 
+                        style={styles.removeImageBtn}
+                        onPress={() => removeImage(index)}
+                      >
+                        <Ionicons name="close-circle" size={20} color="#FF3B30" />
+                      </TouchableOpacity>
+                    </View>
+                  ))}
+                </ScrollView>
+              )}
+            </View>
+
+            <TouchableOpacity
+              style={[
+                styles.submitBtn,
+                (!selectedRating || !reviewText) && styles.submitBtnDisabled,
+              ]}
+              disabled={!selectedRating || !reviewText}
+              onPress={submitReview}
+            >
+              <Text style={styles.submitBtnText}>Submit</Text>
+            </TouchableOpacity>
           </View>
+        )}
 
-          {/* Separator Line */}
-          <View style={styles.separator} />
+        {/* ⭐ REVIEWS LIST */}
+        {showReviews && (
+          <View style={styles.container}>
 
-          {/* Add Photos Section */}
-          <View style={styles.addPhotosSection}>
-            <Text style={styles.addPhotosTitle}>Add Photos</Text>
-            
-            {/* Show selected images if any */}
-            {selectedFiles.length > 0 ? (
-              <View>
-                <FlatList
-                  data={selectedFiles}
-                  renderItem={renderSelectedImage}
-                  keyExtractor={(item, index) => index.toString()}
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={styles.selectedImagesList}
-                />
-                <TouchableOpacity
-                  style={styles.addMoreBtn}
-                  onPress={pickImages}
-                >
-                  <Ionicons name="add-circle-outline" size={20} color={colors.primary} />
-                  <Text style={styles.addMoreText}>Add More</Text>
-                </TouchableOpacity>
+            <View style={styles.headerRow}>
+              <Text style={styles.heading}>Reviews</Text>
+
+              <TouchableOpacity
+                style={styles.addReviewBtn}
+                onPress={() => setShowReviews(false)}
+              >
+                <Ionicons name="create-outline" size={14} color={colors.textPrimary} />
+                <Text style={styles.addReviewText}>Add Reviews</Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Tabs */}
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabScroll}>
+              <View style={styles.filterRow}>
+                {["All", "Verified", "With Photos", "Latest"].map((tab) => (
+                  <TouchableOpacity
+                    key={tab}
+                    onPress={() => setActiveTab(tab)}
+                    style={[
+                      styles.tab,
+                      activeTab === tab && styles.activeTab
+                    ]}
+                  >
+                    <Text style={[
+                      styles.tabText,
+                      activeTab === tab && styles.activeTabText
+                    ]}>
+                      {tab}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
               </View>
-            ) : (
-              /* Upload box when no images selected */
-              <View style={styles.uploadBox}>
-                <TouchableOpacity
-                  style={styles.uploadBtn}
-                  onPress={pickImages}
-                >
-                  <Ionicons
-                    name="cloud-upload-outline"
-                    size={18}
-                    color={colors.textPrimary}
-                  />
-                  <Text style={styles.uploadText}> Upload</Text>
-                </TouchableOpacity>
+            </ScrollView>
 
-                <Text style={styles.helperText}>
-                  Choose img or drag & Drop it here
-                </Text>
-                <Text style={styles.helperTextSmall}>
-                  JPG, JPEG, PNG. Max 20MB
-                </Text>
+            {/* Reviews List */}
+            {filteredReviews.length > 0 ? (
+              filteredReviews.map((item) => renderReviewCard(item))
+            ) : (
+              <View style={styles.noReviews}>
+                <Ionicons name="chatbubbles-outline" size={48} color={colors.textSecondary} />
+                <Text style={styles.noReviewsText}>No reviews found</Text>
               </View>
             )}
           </View>
-
-          {/* Submit Button */}
-          <TouchableOpacity
-            style={[
-              styles.submitBtn,
-              (!selectedRating || !reviewText.trim()) && styles.submitBtnDisabled
-            ]}
-            onPress={() => {
-              // Handle submit
-              console.log('Submit review', {
-                rating: selectedRating,
-                reviewText,
-                photos: selectedFiles
-              })
-              Alert.alert('Success', 'Review submitted successfully!')
-            }}
-            disabled={!selectedRating || !reviewText.trim()}
-          >
-            <Text style={styles.submitBtnText}>Submit</Text>
-          </TouchableOpacity>
-        </View>
+        )}
       </ScrollView>
     </MainView>
-  )
-}
+  );
+};
 
 const getStyles = (colors) =>
   StyleSheet.create({
-    scrollContent: {
-      flexGrow: 1,
-    },
     container: {
-      flex: 1,
       padding: s(20),
-      backgroundColor: colors.backgroundColor,
     },
+
+    heading: {
+      fontSize: fs(20),
+      fontFamily: Fonts.InterBold,
+      color: colors.textPrimary,
+      marginBottom: vs(15),
+    },
+
     shareText: {
-      fontSize: fs(16),
+      textAlign: "center",
+      marginBottom: vs(20),
       color: colors.textSecondary,
-      fontFamily: Fonts.InterMedium,
-      textAlign: 'center',
-      marginBottom: vs(24),
+      fontFamily: Fonts.InterRegular,
+      fontSize: fs(14),
     },
+
     starsContainer: {
-      flexDirection: 'row',
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginBottom: vs(16),
-      gap: s(4),
+      flexDirection: "row",
+      justifyContent: "center",
+      marginBottom: vs(20),
     },
-    selectedRatingText: {
-      fontSize: fs(14),
-      color: colors.primary,
-      fontFamily: Fonts.InterSemiBold,
-      textAlign: 'center',
-      marginBottom: vs(24),
-    },
+
     writeReviewContainer: {
-      backgroundColor: colors.surface || colors.background,
-      borderRadius: s(16),
       borderWidth: 1,
-      borderColor: colors.border || colors.background,
-      marginBottom: vs(24),
+      borderColor: colors.border,
+      borderRadius: s(12),
+      marginBottom: vs(15),
+      backgroundColor: colors.background,
     },
+
     writeReviewInput: {
-      fontSize: fs(15),
+      padding: s(15),
+      minHeight: vs(100),
       color: colors.textPrimary,
       fontFamily: Fonts.InterRegular,
-      padding: s(16),
-      minHeight: vs(100),
+      fontSize: fs(14),
     },
-    separator: {
+
+    divider: {
       height: 1,
-      backgroundColor: colors.border || colors.background,
-      marginVertical: vs(24),
+      backgroundColor: colors.border,
+      marginVertical: vs(15),
     },
+
     addPhotosSection: {
-      marginBottom: vs(32),
+      marginBottom: vs(20),
     },
+
     addPhotosTitle: {
-      fontSize: fs(18),
+      fontSize: fs(16),
       fontFamily: Fonts.InterSemiBold,
       color: colors.textPrimary,
-      marginBottom: vs(16),
+      marginBottom: vs(10),
     },
-    uploadBox: {
-      backgroundColor: colors.surface || colors.background,
-      borderRadius: s(12),
+
+    photoUploadBox: {
       borderWidth: 1,
-      borderColor: colors.border || colors.background,
+      borderColor: colors.border,
       borderStyle: 'dashed',
-      padding: s(20),
+      borderRadius: s(12),
+      paddingVertical: vs(20),
       alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.background,
     },
-    uploadBtn: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      backgroundColor: colors.primary + '20', // 20% opacity
-      paddingHorizontal: s(16),
-      paddingVertical: vs(8),
-      borderRadius: s(8),
-      marginBottom: vs(8),
-    },
-    uploadText: {
-      fontSize: fs(14),
-      color: colors.textPrimary,
+
+    photoUploadText: {
+      marginTop: vs(8),
+      color: colors.primary,
       fontFamily: Fonts.InterMedium,
-      marginLeft: s(4),
-    },
-    helperText: {
       fontSize: fs(14),
-      color: colors.textSecondary,
-      fontFamily: Fonts.InterRegular,
-      textAlign: 'center',
-      marginBottom: vs(4),
     },
-    helperTextSmall: {
-      fontSize: fs(12),
-      color: colors.textSecondary + '80', // 50% opacity
-      fontFamily: Fonts.InterRegular,
-      textAlign: 'center',
+
+    selectedPhotos: {
+      marginTop: vs(10),
     },
-    selectedImagesList: {
-      paddingVertical: vs(8),
-      gap: s(12),
-    },
-    selectedImageContainer: {
+
+    selectedImageWrapper: {
       position: 'relative',
-      marginRight: s(12),
+      marginRight: s(10),
     },
+
     selectedImage: {
-      width: s(100),
-      height: s(100),
+      width: s(80),
+      height: s(80),
       borderRadius: s(8),
-      borderWidth: 1,
-      borderColor: colors.border || colors.background,
     },
+
     removeImageBtn: {
       position: 'absolute',
-      top: -8,
-      right: -8,
-      backgroundColor: colors.backgroundColor,
-      borderRadius: s(12),
+      top: -5,
+      right: -5,
+      backgroundColor: 'white',
+      borderRadius: s(10),
     },
-    addMoreBtn: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      marginTop: vs(12),
-      padding: vs(8),
-      backgroundColor: colors.surface || '#F8FAFD',
-      borderRadius: s(8),
-      borderWidth: 1,
-      borderColor: colors.border || '#D9E2EC',
-      gap: s(8),
-    },
-    addMoreText: {
-      fontSize: fs(14),
-      color: colors.primary,
-      fontFamily: Fonts.InterMedium,
-    },
+
     submitBtn: {
       backgroundColor: colors.primary,
       paddingVertical: vs(16),
       borderRadius: s(25),
-      alignItems: 'center',
-      marginTop: vs(16),
-      shadowColor: colors.primary,
-      shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.2,
-      shadowRadius: 8,
-      elevation: 4,
+      alignItems: "center",
+      marginBottom:vs(60)
     },
+
     submitBtnDisabled: {
-      backgroundColor: colors.border || '#CBD5E1',
-      shadowOpacity: 0,
+      backgroundColor: colors.border,
     },
+
     submitBtnText: {
-      color: colors.backgroundColor,
+      color: colors.card,
       fontSize: fs(16),
       fontFamily: Fonts.InterSemiBold,
     },
-  })
 
-export default ReviewsSection
+    reviewCard: {
+      padding: s(14),
+      borderRadius: s(12),
+      borderWidth: 1,
+      borderColor: colors.border,
+      marginTop: vs(10),
+      backgroundColor: colors.background,
+      marginBottom:vs(90)
+    },
+
+    reviewHeader: {
+      flexDirection: "row",
+      alignItems: "center",
+      marginBottom: vs(8),
+    },
+
+    profile: {
+      width: s(40),
+      height: s(40),
+      borderRadius: s(20),
+      marginRight: s(8),
+    },
+
+    name: {
+      fontFamily: Fonts.InterSemiBold,
+      color: colors.textPrimary,
+      fontSize: fs(14),
+      marginBottom: vs(2),
+    },
+
+    date: {
+      fontSize: fs(11),
+      color: colors.textSecondary,
+      fontFamily: Fonts.InterRegular,
+    },
+
+    reviewText: {
+      marginVertical: vs(6),
+      color: colors.textPrimary,
+      fontFamily: Fonts.InterRegular,
+      fontSize: fs(14),
+      lineHeight: vs(20),
+    },
+
+    photoScroll: {
+      marginVertical: vs(8),
+    },
+
+    reviewImage: {
+      width: s(80),
+      height: s(80),
+      borderRadius: s(8),
+      marginRight: s(8),
+    },
+
+    verifiedBox: {
+      flexDirection: "row",
+      alignItems: "center",
+      marginTop: vs(6),
+    },
+
+    verifiedText: {
+      marginLeft: s(4),
+      color:colors.success,
+      fontFamily: Fonts.InterMedium,
+      fontSize: fs(12),
+    },
+
+    headerRow: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      marginBottom: vs(15),
+    },
+
+    addReviewBtn: {
+      flexDirection: "row",
+      alignItems: "center",
+      backgroundColor: colors.background,
+      borderWidth: 1,
+      borderColor: colors.border,
+      paddingHorizontal: s(10),
+      paddingVertical: vs(6),
+      borderRadius: s(8),
+    },
+
+    addReviewText: {
+      marginLeft: s(4),
+      color: colors.textPrimary,
+      fontFamily: Fonts.InterMedium,
+      fontSize: fs(12),
+    },
+
+    tabScroll: {
+      marginBottom: vs(10),
+    },
+
+    filterRow: {
+      flexDirection: "row",
+      marginBottom: vs(10),
+    },
+
+    tab: {
+      paddingHorizontal: s(16),
+      paddingVertical: vs(8),
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: s(20),
+      marginRight: s(8),
+      backgroundColor: colors.background,
+    },
+
+    activeTab: {
+      backgroundColor: colors.primary,
+      borderColor: colors.primary,
+    },
+
+    tabText: {
+      color: colors.textSecondary,
+      fontFamily: Fonts.InterMedium,
+      fontSize: fs(12),
+    },
+
+    activeTabText: {
+      color: "#fff",
+      fontFamily: Fonts.InterSemiBold,
+    },
+
+    noReviews: {
+      alignItems: "center",
+      justifyContent: "center",
+      paddingVertical: vs(40),
+    },
+
+    noReviewsText: {
+      marginTop: vs(12),
+      color: colors.textSecondary,
+      fontFamily: Fonts.InterRegular,
+      fontSize: fs(16),
+    },
+    verifiedBox: {
+  flexDirection: "row",
+  alignItems: "center",
+  backgroundColor: "#22C55E",
+  paddingHorizontal: 10,
+  paddingVertical: 4,
+  borderRadius: 6,
+  alignSelf: "flex-start",
+  marginTop: 6
+},
+
+verifiedText: {
+  fontSize: 12,
+  color: "#FFFFFF",
+  marginLeft: 4,
+  fontWeight: "600"
+},
+  });
+
+export default ReviewsSection;

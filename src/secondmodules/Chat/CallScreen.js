@@ -11,9 +11,12 @@ import { useTheme } from '../../shared/context/ThemeContext'
 import { Fonts, s, vs, fs } from '../../shared/constant'
 import { dummyImage } from '../../shared/constant/images'
 import Ionicons from '@react-native-vector-icons/ionicons'
+import MainView from '../../shared/components/layout/MainView'
+
 
 const CallScreen = ({ navigation }) => {
-  const { colors } = useTheme()
+  const theme = useTheme()
+  const { colors = {} } = theme || {}
   const styles = useMemo(() => getStyles(colors), [colors])
 
   const [seconds, setSeconds] = useState(42) // demo timer
@@ -34,6 +37,7 @@ const CallScreen = ({ navigation }) => {
   }
 
   return (
+    <MainView topSafe bottomSafe>
     <View style={styles.container}>
 
       {/* TOP STATUS */}
@@ -70,6 +74,7 @@ const CallScreen = ({ navigation }) => {
       </View>
 
     </View>
+   </MainView>
   )
 }
 

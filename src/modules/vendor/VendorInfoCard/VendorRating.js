@@ -10,7 +10,8 @@ const VendorRating = ({
     reviews = '1k+ reviews'
 }) => {
 
-    const { colors } = useTheme()
+    const theme = useTheme()
+    const { colors = {} } = theme || {}
     const styles = useMemo(() => getStyles(colors), [colors])
 
     return (

@@ -49,7 +49,8 @@ const CitySelectionModal = ({
     onSelectCity,
     onChange,
 }) => {
-    const { colors } = useTheme();
+    const theme = useTheme();
+    const { colors = {} } = theme || {};
     const [searchQuery, setSearchQuery] = useState('');
     const [searchResults, setSearchResults] = useState([]);
     const [isLoading, setIsLoading] = useState(false);

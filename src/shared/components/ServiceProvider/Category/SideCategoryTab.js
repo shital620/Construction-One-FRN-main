@@ -97,7 +97,7 @@ const getStyles = (colors) =>
     },
 
     activeCircle: {
-      backgroundColor: colors.primary,
+      backgroundColor: colors.secondary,
       // border-right: 2px solid #ccc; 
       borderRightColor:colors.primary
     },

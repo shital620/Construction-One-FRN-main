@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useRef } from "react";
 import {
   View,
   Text,
@@ -6,14 +6,19 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
+  Share
 } from "react-native";
 import Ionicons from "@react-native-vector-icons/ionicons";
 
 import { useTheme } from "../../shared/context/ThemeContext";
 import { FONTS, fs, s, vs } from "../../shared/constant";
-import { dummyImage } from "../../shared/constant/images";
+import { dummyImage ,Icon} from "../../shared/constant/images";
 import DateTimePicker from '@react-native-community/datetimepicker';
+import SelectLocationBottomSheet from '../../shared/components/location/SelectLocationBottomSheet';
+import { getAddressFromCoords, getCurrentLocation } from '../../shared/services/locationService';
 
+import { useNavigation } from "@react-navigation/native";
+import MainView from '../../shared/components/layout/MainView'
 
 
 
@@ -34,14 +39,20 @@ const pricing = {
   },
 };
 
-const BookingFlow = ({ navigation }) => {
+const BookingFlow = () => {
   const { colors } = useTheme();
   const styles = useMemo(() => getStyles(colors), [colors]);
+  const locationSheetRef = useRef(null);
 
   /* ================= STATES ================= */
 
   const [selectedService, setSelectedService] = useState("Residential");
   const [selectedTime, setSelectedTime] = useState(null);
+  const [userLocation, setUserLocation] = useState({
+    fullAddress: "Plot No. 24, MIDC Industrial Area",
+    city: "Mumbai",
+    area: "MIDC Industrial Area"
+  });
 
   // Residential date & time
   const [residentialDate, setResidentialDate] = useState(null);
@@ -62,6 +73,30 @@ const BookingFlow = ({ navigation }) => {
   const grandTotal = resPrice + comPrice;
   const tax = Math.round(grandTotal * 0.10);
   const toPay = grandTotal + tax;
+
+  /* ================= LOCATION HANDLERS ================= */
+
+  const openLocationSheet = () => {
+    locationSheetRef.current?.present();
+  };
+
+  const handleUseCurrentLocation = async () => {
+    try {
+      const coords = await getCurrentLocation();
+      if (!coords) return;
+
+      const addressData = await getAddressFromCoords(
+        coords.latitude,
+        coords.longitude
+      );
+
+      if (addressData) {
+        setUserLocation(addressData);
+      }
+    } catch (error) {
+      console.log('Location error:', error);
+    }
+  };
 
   /* ================= DATE HANDLER ================= */
 
@@ -111,7 +146,42 @@ const BookingFlow = ({ navigation }) => {
     ? residentialTime
     : commercialTime;
 
+    const navigation = useNavigation();
+
+   const onShare = async () => {
+  try {
+    if (!Share.share) {
+      alert('Sharing is not available on this platform');
+      return;
+    }
+    
+    const result = await Share.share({
+      message: 'Check out Rohani Mehta - Architect at Arka Design Studio',
+      title: 'Architect Profile',
+      url: 'https://your-app.com/profile/rohani-mehta',
+    }, {
+      dialogTitle: 'Share Architect Profile',
+      excludedActivityTypes: [
+        'com.apple.UIKit.activity.PostToFacebook',
+        'com.apple.UIKit.activity.PostToTwitter'
+      ]
+    });
+    
+    if (result.action === Share.sharedAction) {
+      if (result.activityType) {
+        alert(`Shared via ${result.activityType}`);
+      } else {
+        alert('Shared successfully!');
+      }
+    }
+  } catch (error) {
+    alert('Error sharing: ' + error.message);
+  }
+};
+
+
   return (
+   
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -120,33 +190,49 @@ const BookingFlow = ({ navigation }) => {
 
         {/* ================= TOP IMAGE ================= */}
         <View style={styles.imageWrapper}>
-                 <Image
-                   source={dummyImage.Description}
-                   style={styles.topImage}
-                 />
-       
-                 <TouchableOpacity
-                   style={styles.backBtn}
-                   onPress={() => navigation.goBack()}
-                 >
-                   <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
-                 </TouchableOpacity>
-       
-                 <TouchableOpacity style={styles.shareBtn}>
-                   <Ionicons name="share-social-outline" size={20} color={colors.textPrimary} />
-                 </TouchableOpacity>
-       
-                <View style={styles.ratingBadge}>
-                   <Text style={styles.ratingText}>⭐ 4.5 (1k+ reviews)</Text>
-                 </View>
-               </View>
+          <Image
+            source={dummyImage.Description}
+            style={styles.topImage}
+          />
+  
+          <TouchableOpacity
+            style={styles.backBtn}
+            onPress={() => navigation.goBack()}
+          >
+            <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
+          </TouchableOpacity>
+  
+          <TouchableOpacity style={styles.shareBtn} onPress={onShare} >
+            <Ionicons name="share-social-outline" size={20} color={colors.textPrimary} />
+          </TouchableOpacity>
+  
+          <View style={styles.ratingBadge}>
+            <Text style={styles.ratingText}>⭐ 4.5 (1k+ reviews)</Text>
+          </View>
+        </View>
 
         {/* ================= INFO CARD ================= */}
         <View style={styles.infoCard}>
           <Text style={styles.name}>Rohani Mehta</Text>
-          <Text style={styles.subtitle}>Work as architect at Arka Design Studio</Text>
-          <Text style={styles.location}>📍 S02, Crest Tower, Andheri West, Mumbai</Text>
-          <Text style={styles.time}>🕒 Mon – Sat | 10:00 AM - 6:00 PM</Text>
+                    <Text style={styles.subtitle}>
+                      Work as architect at Arka Design Studio
+                    </Text>
+          
+                    <Text style={styles.location}>
+                    <Image
+                      source={Icon.locationIcon}
+                      style={{ width: 12, height: 14 }}
+                    />
+                    {' '}502, Crest Tower, Andheri West, Mumbai – 400058
+                  </Text>
+          
+                  <Text style={styles.time}>
+                    <Image
+                      source={Icon.time}
+                      style={{ width: 12, height: 12 }}
+                    />
+                    {' '}Mon – Sat | 10:00 AM – 6:00 PM
+                  </Text>
         </View>
 
         <View style={{ paddingHorizontal: 16 }}>
@@ -162,7 +248,7 @@ const BookingFlow = ({ navigation }) => {
             }}
           >
             <Text style={[styles.serviceText, selectedService === "Residential" && styles.activeServiceText]}>
-              🏠 Residential Building Design
+              <Image source={Icon.icon1} style={{ width: 16, height: 16 }}/> Residential Building Design
             </Text>
           </TouchableOpacity>
 
@@ -174,17 +260,22 @@ const BookingFlow = ({ navigation }) => {
             }}
           >
             <Text style={[styles.serviceText, selectedService === "Commercial" && styles.activeServiceText]}>
-              🏢 Commercial Building Design
+              <Image source={Icon.icon2} style={{ width: 16, height: 16 }}/>Commercial Building Design
             </Text>
           </TouchableOpacity>
 
-          {/* ================= Address ================= */}
+          {/* ================= Address with Location Selection ================= */}
           <Text style={styles.sectionTitle}>Address</Text>
 
-          <View style={styles.inputBox}>
-            <Text style={styles.inputText}>Plot No. 24, MIDC Industrial Area</Text>
+          <TouchableOpacity
+            style={styles.inputBox}
+            onPress={openLocationSheet}
+          >
+            <Text style={styles.inputText} numberOfLines={1}>
+              {userLocation?.fullAddress || 'Select Location'}
+            </Text>
             <Ionicons name="pencil-outline" size={18} color={colors.textPrimary} />
-          </View>
+          </TouchableOpacity>
 
           {/* ================= Choose Date ================= */}
           <Text style={styles.sectionTitle}>Choose Date</Text>
@@ -208,6 +299,7 @@ const BookingFlow = ({ navigation }) => {
               display="default"
               minimumDate={new Date()}
               onChange={handleDateChange}
+              
             />
           )}
 
@@ -238,7 +330,7 @@ const BookingFlow = ({ navigation }) => {
             <SummaryRow label="Date" value={residentialDisplayDate !== "Select a date" ? residentialDisplayDate : "—"} />
             <SummaryRow label="Time" value={residentialTime || "—"} />
 
-            <View style={styles.summaryDivider} />
+            {/* <View style={styles.summaryDivider} /> */}
 
             {/* Commercial */}
             <SummaryRow label="Commercial design..." value={`₹${comPrice.toLocaleString()}`} />
@@ -252,16 +344,36 @@ const BookingFlow = ({ navigation }) => {
             <SummaryRow label="Tax (10%)" value={`₹${tax.toLocaleString()}`} />
             <SummaryRow label="To Pay" value={`₹${toPay.toLocaleString()}`} bold />
 
+            {/* Location Summary */}
+            {/* <View style={styles.summaryDivider} /> */}
+            {/* <SummaryRow label="Delivery Address" value={userLocation?.area || userLocation?.city || "—"} /> */}
+
           </View>
 
         </View>
       </ScrollView>
 
       {/* ================= Bottom Button ================= */}
-      <TouchableOpacity style={styles.bottomBtn}>
+      <TouchableOpacity style={styles.bottomBtn}  onPress={() => navigation.navigate('Payment')}>
         <Text style={styles.bottomText}>Confirm Booking</Text>
       </TouchableOpacity>
+
+      {/* ================= Location Bottom Sheet ================= */}
+      <SelectLocationBottomSheet
+        ref={locationSheetRef}
+        onUseCurrent={handleUseCurrentLocation}
+        onAddAddress={() => navigation.navigate('AddAddress')}
+        onLocationSelect={(location) => {
+          setUserLocation({
+            city: location.address,
+            fullAddress: location.address,
+            area: location.area || location.address.split(',')[0]
+          });
+          locationSheetRef.current?.dismiss();
+        }}
+      />
     </View>
+   
   );
 };
 
@@ -272,8 +384,8 @@ export default BookingFlow;
 const SummaryRow = ({ label, value, bold }) => {
   const { colors } = useTheme();
   return (
-    <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 8 }}>
-      <Text style={{ color: colors.textSecondary, fontSize: fs(12), fontFamily: FONTS.InterRegular }}>
+    <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 12 }}>
+      <Text style={{ color: colors.textSecondary, fontSize: fs(12), fontFamily: bold ? FONTS.InterBold : FONTS.InterRegular }}>
         {label}
       </Text>
       <Text style={{
@@ -296,22 +408,22 @@ const getStyles = (colors) =>
     topImage: {
       width: "100%",
       height: vs(220),
-      borderBottomLeftRadius: s(24),
-      borderBottomRightRadius: s(24),
+      // borderBottomLeftRadius: s(24),
+      // borderBottomRightRadius: s(24),
     },
 
     backBtn: {
       position: "absolute",
-      top: vs(20),
+      top: vs(30),
       left: s(15),
       backgroundColor: colors.background,
       padding: s(6),
       borderRadius: s(20),
       elevation: 3,
     },
-     shareBtn: {
+    shareBtn: {
       position: 'absolute',
-      top: vs(20),
+      top: vs(30),
       right: s(15),
       backgroundColor: colors.background,
       padding: s(8),
@@ -356,12 +468,12 @@ const getStyles = (colors) =>
       marginTop: vs(4),
     },
 
-    location: { fontSize: fs(12), marginTop: vs(6), color: colors.textSecondary,fontFamily: FONTS.InterMedium, },
+    location: { fontSize: fs(12), marginTop: vs(6), color: colors.textSecondary,fontFamily: FONTS.InterMedium,  },
     time: { fontSize: fs(12), marginTop: vs(4), color: colors.textSecondary,fontFamily: FONTS.InterMedium, },
 
     sectionTitle: {
       fontSize: fs(14),
-      fontFamily: FONTS.InterSemiBold,
+      fontFamily: FONTS.InterBold,
       color: colors.textPrimary,
       marginTop: vs(18),
       marginBottom: vs(8),
@@ -410,6 +522,8 @@ const getStyles = (colors) =>
       fontSize: fs(12),
       fontFamily: FONTS.InterRegular,
       color: colors.textPrimary,
+      flex: 1,
+      marginRight: s(8),
     },
 
     timeGrid: { flexDirection: "row", flexWrap: "wrap" },
@@ -425,7 +539,7 @@ const getStyles = (colors) =>
       backgroundColor: colors.surface,
     },
 
-    activeTimeBtn: { backgroundColor: colors.primary, borderColor: colors.primary },
+    activeTimeBtn: { backgroundColor: colors.secondary, borderColor: colors.primary },
 
     timeText: {
       fontSize: fs(11),
@@ -436,10 +550,11 @@ const getStyles = (colors) =>
     activeTimeText: { color: colors.background, fontFamily: FONTS.InterSemiBold },
 
     summaryCard: {
-      backgroundColor: colors.surface,
+      backgroundColor: colors.background,
       padding: 14,
       borderRadius: 12,
       marginBottom: 20,
+      elevation:1
     },
 
     summaryDivider: {

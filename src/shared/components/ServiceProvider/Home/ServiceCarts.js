@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useMemo,useState } from 'react'
 import {
   View,
   Text,
@@ -15,11 +15,39 @@ import { useNavigation } from '@react-navigation/native'
 
 
 const ServiceCarts = ({ data = [] }) => {
-  const theme = useTheme()
-  const { colors = {} } = theme || {}
+  const { colors } = useTheme();
   const styles = useMemo(() => getStyles(colors), [colors])
     const navigation = useNavigation()
 
+    const [cart, setCart] = useState({})
+
+    const handleAdd = (id) => {
+  setCart((prev) => ({
+    ...prev,
+    [id]: prev[id] ? prev[id] + 1 : 1,
+  }))
+}
+
+const handleIncrease = (id) => {
+  setCart((prev) => ({
+    ...prev,
+    [id]: prev[id] + 1,
+  }))
+}
+
+const handleDecrease = (id) => {
+  setCart((prev) => {
+    if (prev[id] === 1) {
+      const newCart = { ...prev }
+      delete newCart[id]
+      return newCart
+    }
+    return {
+      ...prev,
+      [id]: prev[id] - 1,
+    }
+  })
+}
 
 
   const providers = [
@@ -60,9 +88,29 @@ const ServiceCarts = ({ data = [] }) => {
       <Image source={item.image} style={styles.image} />
 
       {/* ADD BUTTON */}
-      <TouchableOpacity style={styles.addBtn}>
-        <Text style={styles.addText}>+ Add</Text>
+     <View style={styles.addBtn}>
+  {cart[item.id] ? (
+    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      
+      <TouchableOpacity onPress={() => handleDecrease(item.id)}>
+        <Text style={styles.addText}>-</Text>
       </TouchableOpacity>
+
+      <Text style={[styles.addText, { marginHorizontal: 6 }]}>
+        {cart[item.id]}
+      </Text>
+
+      <TouchableOpacity onPress={() => handleIncrease(item.id)}>
+        <Text style={styles.addText}>+</Text>
+      </TouchableOpacity>
+
+    </View>
+  ) : (
+    <TouchableOpacity onPress={() => handleAdd(item.id)}>
+      <Text style={styles.addText}>+ Add</Text>
+    </TouchableOpacity>
+  )}
+</View>
     </View>
 
     <Text style={styles.name}>{item.name}</Text>
@@ -105,7 +153,7 @@ export default ServiceCarts
 const getStyles = (colors) =>
   StyleSheet.create({
     container: {
-      paddingHorizontal: s(2),
+      paddingHorizontal: s(8),
       marginTop: vs(15),
     },
 
@@ -114,6 +162,8 @@ const getStyles = (colors) =>
       justifyContent: 'space-between',
       alignItems: 'center',
       marginBottom: vs(12),
+      paddingHorizontal: s(14),
+
     },
 
     title: {
@@ -174,7 +224,7 @@ const getStyles = (colors) =>
     },
 
     buttonText: {
-      color: colors.white,
+      color: colors.card,
       fontSize: fs(14),
       fontFamily: Fonts.InterMedium,
     },
@@ -193,8 +243,8 @@ addBtn: {
 },
 
 addText: {
-  color: colors.white,
-  fontSize: fs(12),
+  color: colors.card,
+  fontSize: fs(14),
   fontFamily: Fonts.InterMedium,
 },
   })

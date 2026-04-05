@@ -13,7 +13,8 @@ const VendorDeliveryInfo = ({
     serviceArea = 'Near Metro Station(462022)'
 }) => {
 
-    const { colors } = useTheme()
+    const theme = useTheme()
+    const { colors = {} } = theme || {}
     const styles = useMemo(() => getStyles(colors), [colors])
 
     return (

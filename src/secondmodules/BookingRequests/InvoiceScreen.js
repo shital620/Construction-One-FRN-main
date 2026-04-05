@@ -9,6 +9,8 @@ import {
 import { useTheme } from "../../shared/context/ThemeContext";
 import { FONTS, fs } from "../../shared/constant";
 import CustomHeader from "../../shared/components/layout/CustomHeader";
+import MainView from '../../shared/components/layout/MainView'
+
 
 const InvoiceScreen = () => {
   const theme = useTheme();
@@ -16,6 +18,7 @@ const InvoiceScreen = () => {
   const styles = useMemo(() => getStyles(colors), [colors]);
 
   return (
+   <MainView topSafe bottomSafe>
     <View style={{ flex: 1, backgroundColor:'#ffff' }}>
       <CustomHeader title="Invoice" showBack />
 
@@ -65,12 +68,13 @@ const InvoiceScreen = () => {
         </View>
 
         {/* ================= Download Button ================= */}
-        <TouchableOpacity style={styles.downloadBtn} onPress={() => navigation.navigate('BookingDetails')}>
+        <TouchableOpacity style={styles.downloadBtn} >
           <Text style={styles.downloadText}>Download Invoice</Text>
         </TouchableOpacity>
 
       </ScrollView>
     </View>
+    </MainView>
   );
 };
 
@@ -87,7 +91,7 @@ const InfoRow = ({ label, value, bold }) => {
       <Text
         style={[
           stylesRow.label,
-          { color: colors.textSecondary }
+          { color: colors.textSecondary || '#666' }
         ]}
       >
         {label}
@@ -97,7 +101,7 @@ const InfoRow = ({ label, value, bold }) => {
         style={[
           stylesRow.value,
           {
-            color: colors.textPrimary,
+            color: colors.textPrimary || '#000',
             fontFamily: bold
               ? FONTS.InterSemiBold
               : FONTS.InterRegular,
@@ -114,11 +118,11 @@ const InfoRow = ({ label, value, bold }) => {
 
 const getStyles = (colors = {}) => {
   const safeColors = {
-    textPrimary: colors.textPrimary || '#000',
-    textSecondary: colors.textSecondary || '#666',
-    surface: colors.surface || '#f5f5f5',
-    primary: colors.primary || '#FF6A00',
-    background: colors.background || '#fff',
+    textPrimary: colors.textPrimary ,
+    textSecondary: colors.textSecondary ,
+    surface: colors.surface ,
+    primary: colors.primary ,
+    background: colors.background ,
   }
   
   return StyleSheet.create({
@@ -128,17 +132,18 @@ const getStyles = (colors = {}) => {
 
     sectionTitle: {
       fontSize: fs(14),
-      fontFamily: FONTS.InterSemiBold,
+      fontFamily: FONTS.InterBold,
       color: safeColors.textPrimary,
       marginBottom: 8,
       marginTop: 16,
     },
 
     card: {
-      backgroundColor: safeColors.surface,
+      backgroundColor: safeColors.background,
       borderRadius: 14,
       padding: 14,
       marginBottom: 8,
+      elevation:1
     },
 
     downloadBtn: {
@@ -168,6 +173,7 @@ const stylesRow = StyleSheet.create({
   },
   label: {
     fontSize: fs(12),
+    fontFamily:FONTS.InterSemiBold
   },
   value: {
     fontSize: fs(12),

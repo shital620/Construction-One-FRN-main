@@ -17,7 +17,8 @@ import BookingCard from '../../shared/components/ServiceProvider/Category/Bookin
 import CustomHeader from '../../shared/components/layout/CustomHeader'
 
 const BookingsScreen = ({ navigation }) => {
-  const { colors } = useTheme()
+  const theme = useTheme()
+  const { colors = {} } = theme || {}
   const styles = useMemo(() => getStyles(colors), [colors])
 
   const [activeTab, setActiveTab] = useState('Upcoming')
@@ -387,7 +388,7 @@ const BookingsScreen = ({ navigation }) => {
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           <View style={{alignItems: 'center', marginTop: vs(50)}}>
-            <Text style={{color: colors.textSecondary}}>
+            <Text style={{color: colors?.textSecondary || '#666'}}>
               No {activeTab} bookings found
             </Text>
           </View>
@@ -439,9 +440,17 @@ const BookingsScreen = ({ navigation }) => {
 
 export default BookingsScreen
 
-const getStyles = (colors) =>
-  StyleSheet.create({
+const getStyles = (colors = {}) => {
+  const safeColors = {
+    textPrimary: colors.textPrimary || '#000',
+    textSecondary: colors.textSecondary || '#666',
+    border: colors.border || '#ddd',
+    primary: colors.primary || '#FF6A00',
+    card: colors.card || '#fff',
+    background: colors.background || '#fff',
+  };
 
+  return StyleSheet.create({
     header: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -453,104 +462,104 @@ const getStyles = (colors) =>
       fontSize: fs(16),
       fontFamily: Fonts.InterSemiBold,
       marginLeft: s(12),
-      color: colors.textPrimary,
+      color: safeColors.textPrimary,
     },
 
     tabRow: {
       flexDirection: 'row',
       paddingHorizontal: s(16),
       borderBottomWidth: 1,
-      borderColor: colors.border,
+      borderColor: safeColors.border,
       justifyContent:'space-between'
     },
 
     tabBtn: {
       marginRight: s(20),
       paddingBottom: vs(10),
-      
     },
 
     tabText: {
       fontSize: fs(13),
-      color: colors.textSecondary,
+      color: safeColors.textSecondary,
       fontFamily: Fonts.InterMedium,
     },
 
     activeTabText: {
-      color: colors.primary,
+      color: safeColors.primary,
     },
 
     activeLine: {
       height: 2,
-      backgroundColor: colors.primary,
+      backgroundColor: safeColors.primary,
       marginTop: 6,
       borderRadius: 2,
     },
 
     //modal
     modalOverlay: {
-  flex: 1,
-  backgroundColor: "rgba(0,0,0,0.5)",
-  justifyContent: "center",
-  alignItems: "center",
-},
+      flex: 1,
+      backgroundColor: "rgba(0,0,0,0.5)",
+      justifyContent: "center",
+      alignItems: "center",
+    },
 
-modalCard: {
-  width: "85%",
-  backgroundColor: colors.card,
-  borderRadius: 16,
-  padding: 20,
-  alignItems: "center",
-},
+    modalCard: {
+      width: "85%",
+      backgroundColor: safeColors.card,
+      borderRadius: 16,
+      padding: 20,
+      alignItems: "center",
+    },
 
-modalTitle: {
-  fontSize: fs(16),
-  fontFamily: Fonts.InterSemiBold,
-  color: colors.textPrimary,
-  marginBottom: 8,
-},
+    modalTitle: {
+      fontSize: fs(16),
+      fontFamily: Fonts.InterSemiBold,
+      color: safeColors.textPrimary,
+      marginBottom: 8,
+    },
 
-modalText: {
-  fontSize: fs(12),
-  fontFamily: Fonts.InterRegular,
-  color: colors.textSecondary,
-  textAlign: "center",
-  marginBottom: 20,
-  lineHeight: 18,
-},
+    modalText: {
+      fontSize: fs(12),
+      fontFamily: Fonts.InterRegular,
+      color: safeColors.textSecondary,
+      textAlign: "center",
+      marginBottom: 20,
+      lineHeight: 18,
+    },
 
-btnRow: {
-  flexDirection: "row",
-  justifyContent: "space-between",
-  width: "100%",
-},
+    btnRow: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      width: "100%",
+    },
 
-goBackBtn: {
-  flex: 1,
-  borderWidth: 1,
-  borderColor: colors.border,
-  paddingVertical: 10,
-  borderRadius: 10,
-  alignItems: "center",
-  marginRight: 8,
-},
+    goBackBtn: {
+      flex: 1,
+      borderWidth: 1,
+      borderColor: safeColors.border,
+      paddingVertical: 10,
+      borderRadius: 10,
+      alignItems: "center",
+      marginRight: 8,
+    },
 
-goBackText: {
-  color: colors.textPrimary,
-  fontFamily: Fonts.InterMedium,
-},
+    goBackText: {
+      color: safeColors.textPrimary,
+      fontFamily: Fonts.InterMedium,
+    },
 
-cancelBtn: {
-  flex: 1,
-  backgroundColor: colors.primary,
-  paddingVertical: 10,
-  borderRadius: 10,
-  alignItems: "center",
-  marginLeft: 8,
-},
+    cancelBtn: {
+      flex: 1,
+      backgroundColor: safeColors.primary,
+      paddingVertical: 10,
+      borderRadius: 10,
+      alignItems: "center",
+      marginLeft: 8,
+    },
 
-cancelText: {
-  color: colors.background,
-  fontFamily: Fonts.InterSemiBold,
-},
-  })
+    cancelText: {
+      color: safeColors.background,
+      fontFamily: Fonts.InterSemiBold,
+    },
+  });
+}

@@ -15,12 +15,13 @@ const Portfolio = ({
   subtitle,
   status,
 }) => {
-  const { colors } = useTheme()
+  const { colors } = useTheme();
   const styles = useMemo(() => getStyles(colors), [colors])
 
   const isCompleted = status === 'Completed'
 
   return (
+    
     <View style={styles.card}>
 
       <Image source={image} style={styles.image} />
@@ -53,7 +54,9 @@ const getStyles = (colors) =>
       borderRadius: 16,
       marginRight: s(16),
       overflow: 'hidden',
-      elevation: 3,
+      elevation: 1,
+      margin:5,
+      marginBottom:80
     },
 
     image: {

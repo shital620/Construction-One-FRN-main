@@ -17,7 +17,8 @@ import { Fonts, s, vs, fs } from '../../shared/constant'
 import { dummyImage } from '../../shared/constant/images'
 
 const Chat = ({ navigation }) => {
-  const { colors } = useTheme()
+  const theme = useTheme()
+  const { colors = {} } = theme || {}
   const styles = useMemo(() => getStyles(colors), [colors])
 
   const [search, setSearch] = useState('')
@@ -145,6 +146,8 @@ const getStyles = (colors) =>
       borderRadius: s(12),
       paddingHorizontal: s(12),
       paddingVertical: vs(8),
+      borderColor:colors.border,
+      borderWidth:1
     },
 
     searchInput: {

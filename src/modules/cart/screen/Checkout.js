@@ -22,7 +22,8 @@ const SUGGESTED_PRODUCTS = [
 ]
 
 const Checkout = ({ navigation }) => {
-    const { colors } = useTheme()
+    const theme = useTheme()
+    const { colors = {} } = theme || {}
     const locationSheetRef = useRef(null)
 
     const [selectedAddress, setSelectedAddress] = useState(null)

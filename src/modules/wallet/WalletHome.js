@@ -11,7 +11,8 @@ import { Icon } from '../../shared/constant/images'
 
 const WalletHome = ({ navigation }) => {
 
-    const { colors } = useTheme()
+    const theme = useTheme()
+    const { colors = {} } = theme || {}
     const styles = useMemo(() => createStyles(colors), [colors])
 
     return (

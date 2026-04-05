@@ -17,7 +17,8 @@ import CustomHeader from '../../../shared/components/layout/CustomHeader';
 import CitySelectionModal from '../component/CitySelectionModal';
 
 const ManualAddressScreen = ({ navigation }) => {
-    const { colors } = useTheme();
+    const theme = useTheme();
+    const { colors = {} } = theme || {};
     const insets = useSafeAreaInsets();
     const bottomSheetRef = useRef(null);
 

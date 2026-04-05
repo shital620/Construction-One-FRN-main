@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import { useTheme } from '../../../shared/context/ThemeContext'
 import { Icon } from '../../constant/images'
-import { fs, s, vs } from '../../constant'
+import { fs, s, vs,FONTS } from '../../constant'
 import { ListFilter, Camera } from 'lucide-react-native'
 
 const SearchBarTouchable = ({
@@ -74,13 +74,21 @@ const SearchBarTouchable = ({
                     onPress={onPressCamera}
                     style={styles.cameraBtn}
                 >
-                    <Camera size={20} color={colors.primary} />
+                    <Image 
+  source={Icon.barcode}
+  style={{ 
+    width: 20, 
+    height: 20, 
+   
+  }}
+  resizeMode="contain"
+/>
                 </TouchableOpacity>
 
             </TouchableOpacity>
 
             {/* Filter */}
-            <TouchableOpacity
+            {/* <TouchableOpacity
                 style={styles.filterBtn}
                 activeOpacity={0.7}
                 onPress={onPressFilter}
@@ -89,7 +97,7 @@ const SearchBarTouchable = ({
                     size={20}
                     color={colors.textPrimary}
                 />
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
         </View>
     )
@@ -140,7 +148,8 @@ const createStyles = (colors, isDark) =>
             flex: 1,
             marginLeft: s(8),
             fontSize: fs(14),
-            color: colors.textPrimary
+            color: colors.textPrimary,
+            fontFamily:FONTS.InterRegular
         },
 
         smallIcon: {

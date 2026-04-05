@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import { Search, X } from 'lucide-react-native';
 import { useTheme } from '../../../shared/context/ThemeContext';
+import { FONTS, fs, s, vs } from "../../../shared/constant";
+
 
 const MapSearchBar = ({
     value,
@@ -67,5 +69,8 @@ const getStyles = (colors, isDark) =>
             marginHorizontal: 10,
             fontSize: 14,
             color: colors.textPrimary,
+                  fontFamily: FONTS.InterRegular,
+            
+            
         },
     });

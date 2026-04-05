@@ -146,7 +146,7 @@ const createStyles = (colors) =>
             width: s(32),
             height: s(32),
             borderRadius: s(20),
-            backgroundColor: '#F4B740',
+            // backgroundColor: '#F4B740',
             justifyContent: 'center',
             alignItems: 'center',
             marginLeft: s(14),

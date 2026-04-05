@@ -25,7 +25,8 @@ const recommendedMethods = [
 
 const Payment = () => {
     const navigation = useNavigation()
-    const { colors } = useTheme()
+    const theme = useTheme()
+    const { colors = {} } = theme || {}
     const styles = useMemo(() => createStyles(colors), [colors])
 
     const [selected, setSelected] = useState('phonepe')
@@ -96,7 +97,7 @@ const Payment = () => {
                     </View>
 
                     {/* COD */}
-                    <View style={styles.section}>
+                    {/* <View style={styles.section}>
                         <OptionRow
                             item={{
                                 id: 'cod',
@@ -104,7 +105,7 @@ const Payment = () => {
                                 icon: Icon.cod,
                             }}
                         />
-                    </View>
+                    </View> */}
                 </ScrollView>
             </View>
 

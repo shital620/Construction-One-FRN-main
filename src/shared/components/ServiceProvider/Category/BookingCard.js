@@ -132,8 +132,8 @@ const getStyles = (colors) =>
     },
 
     image: {
-      width: 80,
-      height: 80,
+      width: 93,
+      height: 122,
       borderRadius: 12,
     },
 
@@ -147,12 +147,17 @@ const getStyles = (colors) =>
       fontSize: fs(12),
       color: colors.textSecondary,
       marginTop: 2,
+      fontFamily: Fonts.InterRegular,
+
+
     },
 
     bookingId: {
       fontSize: fs(11),
       color: colors.textSecondary,
       marginTop: 2,
+      fontFamily: Fonts.InterRegular,
+
     },
 
     ratingRow: {
@@ -165,23 +170,27 @@ const getStyles = (colors) =>
       fontSize: fs(11),
       color: colors.textSecondary,
       marginLeft: 6,
+      fontFamily: Fonts.InterRegular,
+
     },
 
     date: {
       fontSize: fs(11),
       color: colors.textSecondary,
       marginTop: 4,
+      fontFamily: Fonts.InterRegular,
+
     },
 
     statusRow: {
-      marginTop: vs(10),
-      alignItems: 'flex-start',
+      marginTop: vs(-20),
+      alignItems: 'center',
     },
 
     statusBadge: {
       paddingHorizontal: s(12),
       paddingVertical: vs(4),
-      borderRadius: 20,
+      borderRadius: 15,
       backgroundColor: colors.surfaceLight,
     },
 
@@ -232,7 +241,7 @@ const getStyles = (colors) =>
     secondaryText: {
       color: colors.textPrimary,
       fontSize: fs(12),
-      fontFamily: Fonts.InterMedium,
+      fontFamily: Fonts.PoppinsLight,
     },
 
     singleButton: {

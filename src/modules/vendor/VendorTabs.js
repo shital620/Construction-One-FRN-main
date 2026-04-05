@@ -10,7 +10,8 @@ const VendorTabs = ({
     onTabChange
 }) => {
 
-    const { colors } = useTheme()
+    const theme = useTheme()
+    const { colors = {} } = theme || {}
 
     return (
         <View style={[
